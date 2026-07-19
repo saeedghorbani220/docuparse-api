@@ -6,6 +6,8 @@ It applies image preprocessing, OCR, and deterministic field parsing, returning 
 ## Features
 
 - JPEG, PNG, and TIFF upload support
+- PDF rasterization with `pypdfium2`
+- English and Persian OCR configuration via `DOCUPARSE_OCR_LANG` (default: `eng+fas`)
 - OpenCV/Pillow-ready OCR pipeline
 - Invoice number, date, tax, total, and raw text extraction
 - Pydantic response validation

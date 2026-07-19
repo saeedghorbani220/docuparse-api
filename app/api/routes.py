@@ -24,16 +24,13 @@ async def parse_document(file: UploadFile = File(...)) -> OCRResponse:  # noqa: 
         raise HTTPException(status_code=400, detail="The uploaded file is empty")
     if len(content) > _MAX_BYTES:
         raise HTTPException(status_code=413, detail="File size must not exceed 10 MB")
-    if file.content_type == "application/pdf":
-        raise HTTPException(
-            status_code=501,
-            detail="PDF rasterization will be enabled in the next release",
-        )
     started = perf_counter()
     try:
-        text = ocr_service.extract_text(content)
+        text = ocr_service.extract_text(content, file.content_type)
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return OCRResponse(
         filename=file.filename or "document",
         result=parse_invoice_text(text),
